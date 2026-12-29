@@ -1,9 +1,10 @@
-from datetime import date
+from datetime import date, timedelta
 from typing import Annotated
 from fastapi import APIRouter, Depends, Path, Query
 from app.routes.deps import current_user
 from app.services.base import DataError
 from app.services.metrics import summarize
+from app.services.alerts import build_alerts
 from app.services.mock import MockService
 
 router = APIRouter(tags=["ads"], dependencies=[Depends(current_user)])
@@ -35,6 +36,12 @@ def report(account_id: AccountId, since: date, until: date,
         if not selected:
             raise DataError(404, "Not found")
     by_campaign = {c["id"]: service.insights(c["id"], since, until) for c in selected}
+    period_length = (until - since).days + 1
+    previous_until = since - timedelta(days=1)
+    previous_since = previous_until - timedelta(days=period_length - 1)
+    previous_by_campaign = {
+        c["id"]: service.insights(c["id"], previous_since, previous_until) for c in selected
+    }
     rows = [r for group in by_campaign.values() for r in group]
     days = sorted({r["date_start"] for r in rows})
     return {
@@ -42,4 +49,5 @@ def report(account_id: AccountId, since: date, until: date,
         "daily": [{"date": d, **summarize([r for r in rows if r["date_start"] == d])} for d in days],
         "campaigns": [{"id": c["id"], "name": c["name"], "status": c["effective_status"],
                        **summarize(by_campaign[c["id"]])} for c in selected],
+        "alerts": build_alerts(selected, by_campaign, previous_by_campaign),
     }

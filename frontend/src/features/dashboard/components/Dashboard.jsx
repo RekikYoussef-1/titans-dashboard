@@ -71,6 +71,7 @@ export default function Dashboard() {
     { since, until, campaign_id: campaign || undefined })
 
   const currency = accounts.data?.find((a) => a.id === account)?.currency
+  const selectedAccount = accounts.data?.find((a) => a.id === account)
   const money = (v) => v == null ? '—' : new Intl.NumberFormat('en', { style: 'currency', currency }).format(v)
   const number = (v) => v == null ? '—' : v.toLocaleString('en')
   const t = report.data?.totals
@@ -155,6 +156,25 @@ export default function Dashboard() {
 
       {t && !noData && !firstError && (
         <>
+          <section aria-label="Needs attention" className="dash-card-lg dash-enter mt-6 px-5 py-4 sm:px-6">
+            <h2 className="text-sm font-semibold text-[#1f2429]">Needs attention</h2>
+            <ul className="mt-2 space-y-2 text-sm text-[#667079]">
+              {selectedAccount && selectedAccount.account_status !== 1 && (
+                <li className="text-[#7a2b2b]">
+                  This ad account has status {selectedAccount.account_status}, not 1.
+                </li>
+              )}
+              {report.data.alerts?.map((alert, index) => (
+                <li key={`${alert.rule}-${alert.campaign_name}-${index}`}>
+                  <span className="font-medium text-[#1f2429]">{alert.campaign_name}:</span> {alert.message}
+                </li>
+              ))}
+              {(!report.data.alerts || report.data.alerts.length === 0) && (
+                <li>No issues found by these checks.</li>
+              )}
+            </ul>
+          </section>
+
           <section aria-label="Key metrics" className="dash-kpi-grid">
             {kpis.map(([label, val], i) => (
               <div
