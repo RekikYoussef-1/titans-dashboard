@@ -1,0 +1,28 @@
+{
+ "data": [
+  {
+   "id": "101195134641346",
+   "name": "Bellvoria Home Goods",
+   "created_time": "2021-03-09T10:39:34+0000",
+   "verification_status": "verified"
+  },
+  {
+   "id": "105135742004347",
+   "name": "Quillmere Learning Group",
+   "created_time": "2023-06-21T07:47:46+0000",
+   "verification_status": "pending"
+  },
+  {
+   "id": "100852056967603",
+   "name": "Tarnhollow Outdoor Co.",
+   "created_time": "2024-01-15T17:18:47+0000",
+   "verification_status": "not_verified"
+  }
+ ],
+ "paging": {
+  "cursors": {
+   "before": "MTAxMTk1MTM0NjQxMzQ2",
+   "after": "MTAwODUyMDU2OTY3NjAz"
+  }
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "expired_token": {
+  "error": {
+   "message": "Error validating access token: Session has expired on Sunday, 27-Dec-26 10:00:00 PST. The current time is Monday, 28-Dec-26 02:14:09 PST.",
+   "type": "OAuthException",
+   "code": 190,
+   "error_subcode": 463,
+   "fbtrace_id": "AmockTrace0001xQ"
+  }
+ },
+ "insufficient_permissions": {
+  "error": {
+   "message": "(#200) Ad account owner has NOT granted ads_management or ads_read permission",
+   "type": "OAuthException",
+   "code": 200,
+   "error_subcode": 1870034,
+   "fbtrace_id": "AmockTrace0002xQ"
+  }
+ },
+ "rate_limit_reached": {
+  "error": {
+   "message": "(#17) User request limit reached",
+   "type": "OAuthException",
+   "code": 17,
+   "error_subcode": 2446079,
+   "fbtrace_id": "AmockTrace0003xQ"
+  }
+ },
+ "data_unavailable": {
+  "error": {
+   "message": "Service temporarily unavailable",
+   "type": "OAuthException",
+   "code": 2,
+   "error_subcode": 1504044,
+   "fbtrace_id": "AmockTrace0004xQ"
+  }
+ }
+}

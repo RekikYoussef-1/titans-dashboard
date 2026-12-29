@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+.login { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #1f2429; }
+.panel { background: linear-gradient(#0f7391, #0b5f7a); }
+
+.login-grid {
+  position: relative;
+  background-color: #f7f9fa;
+  background-image: linear-gradient(#e6ebef 1px, transparent 1px),
+                    linear-gradient(90deg, #e6ebef 1px, transparent 1px);
+  background-size: 140px 140px;
+}
+
+.hatch { position: absolute; width: 140px; height: 140px;
+  background: repeating-linear-gradient(45deg, #1f242912 0 2px, transparent 2px 10px); }
+
+/* Base animations */
+.wipe    { animation: wipe .6s ease-out both; }
+/* Slower, strictly vertical fade-up (no diagonal) */
+.rise {
+  animation: rise var(--dur, .7s) cubic-bezier(.22, .61, .36, 1) var(--d, 0s) both;
+}
+@keyframes rise {
+  from { opacity: 0; translate: 0 24px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+.fade    { animation: fade .5s ease-out var(--d, 0s) both; }
+.card-in { animation: card-in .5s cubic-bezier(.2,.8,.2,1) .9s both; }
+.item    { animation: item .35s ease-out var(--d, 0s) both; }
+.bar     { transform-origin: bottom; animation: bar .5s ease-out var(--d, 0s) both; }
+.chip    { animation: pop .5s cubic-bezier(.3,1.6,.5,1) var(--d, 0s) both,
+                      float 3.5s ease-in-out calc(var(--d, 0s) + .5s) infinite; }
+.leaving { opacity: 0; transform: scale(.96); transition: .25s ease-in; }
+
+@keyframes wipe    { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes fade    { from { opacity: 0; } }
+@keyframes card-in { from { opacity: 0; translate: 0 24px; scale: .96; } }
+@keyframes item    { from { opacity: 0; translate: 0 8px; } }
+@keyframes bar     { from { scale: 1 0; } }
+@keyframes pop     { from { opacity: 0; scale: .6; rotate: -8deg; } }
+@keyframes float   { 50% { translate: 0 -5px; } }
+
+/* Primary button: scale hover + press, no keyframe animation */
+.login button[type="submit"] {
+  background-color: #17191c;
+  color: #fff;
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+.login button[type="submit"]:hover:not(:disabled) {
+  transform: scale(1.03);
+  background-color: #0f1113;
+  box-shadow: 0 10px 24px rgba(15, 30, 45, .28);
+}
+.login button[type="submit"]:active:not(:disabled) {
+  transform: scale(.97);
+  box-shadow: 0 4px 10px rgba(15, 30, 45, .2);
+}
+.login button[type="submit"].pressed { animation: btnPulse .35s ease-out; }
+@keyframes btnPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(23, 25, 28, .45); }
+  100% { box-shadow: 0 0 0 12px rgba(23, 25, 28, 0); }
+}
+.login button[type="submit"]:disabled { position: relative; overflow: hidden; }
+.login button[type="submit"]:disabled::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent);
+  transform: translateX(-100%);
+  animation: btnShimmer 1.2s infinite;
+}
+@keyframes btnShimmer { to { transform: translateX(100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .wipe, .rise, .chip, .bar, .fade, .card-in, .item { animation: fade .2s both; translate: none; }
+  .leaving { transform: none; }
+  .login button[type="submit"]:hover:not(:disabled),
+  .login button[type="submit"]:active:not(:disabled),
+  .login button[type="submit"].pressed { transform: none; animation: none; box-shadow: none; }
+  .morph-old, .morph-new { animation: fade .2s both; translate: none; scale: none; }
+}
+
+/* Delayed left-panel content swap */
+.swap-out { animation: swapOut .45s ease-in forwards; }
+.swap-in  { animation: swapIn  .5s ease-out both; }
+@keyframes swapOut {
+  to { opacity: 0; translate: 0 -10px; }
+}
+@keyframes swapIn {
+  from { opacity: 0; translate: 0 12px; }
+  to   { opacity: 1; translate: 0 0; }
+}

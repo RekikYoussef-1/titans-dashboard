@@ -1,0 +1,153 @@
+{
+ "101195134641346": {
+  "data": [
+   {
+    "id": "act_7143657721781758",
+    "account_id": "7143657721781758",
+    "name": "Bellvoria | EU Store",
+    "account_status": 1,
+    "currency": "EUR",
+    "timezone_name": "Europe/Paris",
+    "amount_spent": "6867073",
+    "balance": "38462",
+    "created_time": "2021-07-25T14:20:48+0200"
+   },
+   {
+    "id": "act_7812000658634674",
+    "account_id": "7812000658634674",
+    "name": "Bellvoria | US Store",
+    "account_status": 1,
+    "currency": "USD",
+    "timezone_name": "America/New_York",
+    "amount_spent": "4175995",
+    "balance": "22360",
+    "created_time": "2021-08-04T07:03:14-0400"
+   },
+   {
+    "id": "act_6767463383007259",
+    "account_id": "6767463383007259",
+    "name": "Bellvoria | DACH",
+    "account_status": 3,
+    "currency": "EUR",
+    "timezone_name": "Europe/Berlin",
+    "amount_spent": "5980911",
+    "balance": "124341",
+    "created_time": "2021-11-17T11:11:32+0100"
+   },
+   {
+    "id": "act_7953245922055901",
+    "account_id": "7953245922055901",
+    "name": "Bellvoria | Legacy Account",
+    "account_status": 101,
+    "currency": "EUR",
+    "timezone_name": "Europe/Paris",
+    "amount_spent": "2939317",
+    "balance": "0",
+    "created_time": "2021-09-05T07:26:21+0200"
+   }
+  ],
+  "paging": {
+   "cursors": {
+    "before": "YWN0XzcxNDM2NTc3MjE3ODE3NTg=",
+    "after": "YWN0Xzc5NTMyNDU5MjIwNTU5MDE="
+   }
+  }
+ },
+ "105135742004347": {
+  "data": [
+   {
+    "id": "act_2957336940094889",
+    "account_id": "2957336940094889",
+    "name": "Quillmere | Courses US",
+    "account_status": 1,
+    "currency": "USD",
+    "timezone_name": "America/Chicago",
+    "amount_spent": "7366318",
+    "balance": "13656",
+    "created_time": "2024-01-24T13:28:22-0600"
+   },
+   {
+    "id": "act_9449131805977224",
+    "account_id": "9449131805977224",
+    "name": "Quillmere | Courses EU",
+    "account_status": 1,
+    "currency": "EUR",
+    "timezone_name": "Europe/Madrid",
+    "amount_spent": "7316868",
+    "balance": "41585",
+    "created_time": "2023-07-11T16:56:07+0200"
+   },
+   {
+    "id": "act_1502689214923956",
+    "account_id": "1502689214923956",
+    "name": "Quillmere | B2B Training",
+    "account_status": 7,
+    "currency": "USD",
+    "timezone_name": "America/New_York",
+    "amount_spent": "5771754",
+    "balance": "53276",
+    "created_time": "2023-08-10T18:26:25-0400"
+   },
+   {
+    "id": "act_2737779756175557",
+    "account_id": "2737779756175557",
+    "name": "Quillmere | Test Account",
+    "account_status": 2,
+    "currency": "USD",
+    "timezone_name": "America/Los_Angeles",
+    "amount_spent": "2857128",
+    "balance": "0",
+    "created_time": "2024-05-06T07:25:41-0700"
+   }
+  ],
+  "paging": {
+   "cursors": {
+    "before": "YWN0XzI5NTczMzY5NDAwOTQ4ODk=",
+    "after": "YWN0XzI3Mzc3Nzk3NTYxNzU1NTc="
+   }
+  }
+ },
+ "100852056967603": {
+  "data": [
+   {
+    "id": "act_2930458159547306",
+    "account_id": "2930458159547306",
+    "name": "Tarnhollow | Main",
+    "account_status": 1,
+    "currency": "EUR",
+    "timezone_name": "Europe/Amsterdam",
+    "amount_spent": "3209679",
+    "balance": "47586",
+    "created_time": "2025-01-05T12:13:57+0100"
+   },
+   {
+    "id": "act_1805629106951918",
+    "account_id": "1805629106951918",
+    "name": "Tarnhollow | North America",
+    "account_status": 1,
+    "currency": "USD",
+    "timezone_name": "America/Denver",
+    "amount_spent": "5835524",
+    "balance": "40014",
+    "created_time": "2024-11-20T11:45:43-0700"
+   },
+   {
+    "id": "act_8453677966682252",
+    "account_id": "8453677966682252",
+    "name": "Tarnhollow | Seasonal",
+    "account_status": 9,
+    "currency": "EUR",
+    "timezone_name": "Europe/Rome",
+    "amount_spent": "6740664",
+    "balance": "115175",
+    "created_time": "2024-11-22T14:55:59+0100"
+   }
+  ],
+  "paging": {
+   "cursors": {
+    "before": "YWN0XzI5MzA0NTgxNTk1NDczMDY=",
+    "after": "YWN0Xzg0NTM2Nzc5NjY2ODIyNTI="
+   }
+  }
+ }
+}
