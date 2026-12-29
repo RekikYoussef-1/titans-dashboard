@@ -90,7 +90,7 @@ export default function Dashboard() {
     report.data &&
     (report.data.daily?.length ?? 0) === 0
 
-  const kpis = t ? [
+  const kpis = t && !firstError ? [
     ['Spend', money(t.spend)],
     ['Impressions', number(t.impressions)],
     ['Clicks', number(t.clicks)],
@@ -153,7 +153,7 @@ export default function Dashboard() {
         </div>
       )}
 
-      {t && !noData && (
+      {t && !noData && !firstError && (
         <>
           <section aria-label="Key metrics" className="dash-kpi-grid">
             {kpis.map(([label, val], i) => (
