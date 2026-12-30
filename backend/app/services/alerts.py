@@ -1,4 +1,4 @@
-from app.services.metrics import conversions, summarize
+from app.services.metrics import CONVERSION_OBJECTIVES, summarize
 
 NO_CONVERSION_MIN_SPEND = 50
 CPA_JUMP_THRESHOLD = 0.30
@@ -6,9 +6,6 @@ CPA_MIN_CONVERSIONS = 5
 CTR_DROP_THRESHOLD = 0.20
 FREQUENCY_INCREASE_THRESHOLD = 0.10
 FATIGUE_MIN_IMPRESSIONS = 1_000
-CONVERSION_OBJECTIVES = {"OUTCOME_SALES", "OUTCOME_LEADS"}
-
-
 def _number(value):
     try:
         return float(value)
@@ -16,17 +13,8 @@ def _number(value):
         return None
 
 
-def _cpa(rows):
-    row_conversions = [conversions(row) for row in rows]
-    total_conversions = sum(value for value in row_conversions if value is not None)
-    if not total_conversions:
-        return None
-    cpa_spend = sum(
-        float(row.get("spend", 0))
-        for row, row_conversion in zip(rows, row_conversions)
-        if row_conversion is not None
-    )
-    return cpa_spend / total_conversions
+def _cpa(rows, conversion_campaign_ids=None):
+    return summarize(rows, conversion_campaign_ids)["cpa"]
 
 
 def _ctr(stats):
@@ -41,21 +29,20 @@ def no_conversions_alert(campaign, rows):
     stats = summarize(rows)
     if stats["spend"] < NO_CONVERSION_MIN_SPEND or stats["conversions"] not in (None, 0):
         return None
-    count = 0 if stats["conversions"] is None else stats["conversions"]
     return {
         "campaign_name": campaign["name"],
         "rule": "no_conversions",
-        "message": f"Spent {stats['spend']:.2f} with {count:g} conversions in this period.",
+        "message": f"Spent {stats['spend']:.2f} in this period.",
     }
 
 
-def cost_jump_alert(campaign_name, current_rows, previous_rows):
+def cost_jump_alert(campaign_name, current_rows, previous_rows, conversion_campaign_ids=None):
     if not current_rows or not previous_rows:
         return None
     current = summarize(current_rows)
     previous = summarize(previous_rows)
-    current_cpa = _cpa(current_rows)
-    previous_cpa = _cpa(previous_rows)
+    current_cpa = _cpa(current_rows, conversion_campaign_ids)
+    previous_cpa = _cpa(previous_rows, conversion_campaign_ids)
     if (current["conversions"] is None or previous["conversions"] is None
             or current["conversions"] < CPA_MIN_CONVERSIONS
             or previous["conversions"] < CPA_MIN_CONVERSIONS
@@ -67,6 +54,8 @@ def cost_jump_alert(campaign_name, current_rows, previous_rows):
     return {
         "campaign_name": campaign_name,
         "rule": "cost_jump",
+        "previous_cpa": previous_cpa,
+        "current_cpa": current_cpa,
         "message": (
             f"CPA rose from {previous_cpa:.2f} to {current_cpa:.2f} "
             f"({change:.1%}), with {previous['conversions']:g} conversions before "
@@ -106,6 +95,10 @@ def possible_fatigue_alert(campaign_name, current_rows, previous_rows):
     return {
         "campaign_name": campaign_name,
         "rule": "possible_fatigue",
+        "previous_ctr": previous_ctr,
+        "current_ctr": current_ctr,
+        "previous_frequency": previous_frequency,
+        "current_frequency": current_frequency,
         "message": (
             f"CTR fell from {previous_ctr:.2f}% to {current_ctr:.2f}% "
             f"({ctr_change:.1%}) while average daily frequency rose from "
@@ -125,8 +118,15 @@ def build_alerts(campaigns, current_by_campaign, previous_by_campaign):
         no_conversions = no_conversions_alert(campaign, current_rows)
         if no_conversions:
             alerts.append(no_conversions)
+        conversion_campaign_ids = (
+            {campaign_id}
+            if campaign.get("objective") in CONVERSION_OBJECTIVES
+            else set()
+        )
         for alert in (
-            cost_jump_alert(campaign["name"], current_rows, previous_rows),
+            cost_jump_alert(
+                campaign["name"], current_rows, previous_rows, conversion_campaign_ids
+            ),
             possible_fatigue_alert(campaign["name"], current_rows, previous_rows),
         ):
             if alert:

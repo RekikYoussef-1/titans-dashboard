@@ -3,7 +3,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Path, Query
 from app.routes.deps import current_user
 from app.services.base import DataError
-from app.services.metrics import summarize
+from app.services.metrics import CONVERSION_OBJECTIVES, summarize
 from app.services.alerts import build_alerts
 from app.services.mock import MockService
 
@@ -42,12 +42,27 @@ def report(account_id: AccountId, since: date, until: date,
     previous_by_campaign = {
         c["id"]: service.insights(c["id"], previous_since, previous_until) for c in selected
     }
+    conversion_campaign_ids = {
+        c["id"] for c in selected if c.get("objective") in CONVERSION_OBJECTIVES
+    }
     rows = [r for group in by_campaign.values() for r in group]
+    previous_rows = [r for group in previous_by_campaign.values() for r in group]
     days = sorted({r["date_start"] for r in rows})
     return {
-        "totals": summarize(rows),
-        "daily": [{"date": d, **summarize([r for r in rows if r["date_start"] == d])} for d in days],
+        "totals": summarize(rows, conversion_campaign_ids),
+        "previous_totals": (
+            summarize(previous_rows, conversion_campaign_ids) if previous_rows else None
+        ),
+        "daily": [
+            {
+                "date": d,
+                **summarize(
+                    [r for r in rows if r["date_start"] == d], conversion_campaign_ids
+                ),
+            }
+            for d in days
+        ],
         "campaigns": [{"id": c["id"], "name": c["name"], "status": c["effective_status"],
-                       **summarize(by_campaign[c["id"]])} for c in selected],
+                       **summarize(by_campaign[c["id"]], conversion_campaign_ids)} for c in selected],
         "alerts": build_alerts(selected, by_campaign, previous_by_campaign),
     }

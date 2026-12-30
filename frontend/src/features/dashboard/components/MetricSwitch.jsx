@@ -5,7 +5,7 @@ export default function MetricSwitch({ value, onChange }) {
     <div
       role="group"
       aria-label="Metric"
-      className="inline-flex rounded-full border border-[#e3e6ea] bg-white p-1"
+      className="inline-flex rounded-full border border-dash-border-strong bg-dash-surface p-1"
     >
       {METRICS.map((m) => {
         const active = m.key === value
@@ -15,10 +15,10 @@ export default function MetricSwitch({ value, onChange }) {
             type="button"
             aria-pressed={active}
             onClick={() => onChange(m.key)}
-            className={`cursor-pointer rounded-full px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e6e8c] ${
+            className={`min-h-11 cursor-pointer rounded-full px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dash-accent ${
               active
-                ? 'bg-[#17191c] text-white'
-                : 'text-[#667079] hover:text-[#1f2429]'
+                ? 'bg-dash-active text-white'
+                : 'text-dash-muted hover:text-dash-text'
             }`}
           >
             {m.label}

@@ -4,7 +4,7 @@ export default function ErrorState({ code, message, onRetry, retryLabel = 'Retry
   return (
     <div
       role="alert"
-      className="my-4 rounded-xl border border-[#f1d4d4] bg-[#fdf6f6] px-5 py-4 text-sm text-[#7a2b2b]"
+      className="my-4 rounded-xl border border-dash-alert-border bg-dash-alert-bg px-5 py-4 text-sm text-dash-alert-text"
     >
       <p className="font-medium">{message}</p>
       {onRetry && retryable && (

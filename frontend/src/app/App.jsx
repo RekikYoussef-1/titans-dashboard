@@ -1,13 +1,37 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AuthProvider, useAuth } from '../features/auth/hooks/useAuth'
 import LoginForm from '../features/auth/components/LoginForm'
 import { Logo } from '../features/auth/components/LoginPreview'
 import Dashboard from '../features/dashboard/components/Dashboard'
 import ErrorState from '../features/dashboard/components/ErrorState'
+import { api } from '../shared/api/client'
 
 function Screen() {
   const { status, logout } = useAuth()
   const [logoutError, setLogoutError] = useState('')
+  const [email, setEmail] = useState('')
+  const [emailError, setEmailError] = useState(false)
+
+  useEffect(() => {
+    if (status !== 'in') return
+
+    let active = true
+    api.get('/auth/me')
+      .then(({ data }) => {
+        if (active) {
+          setEmail(data.email)
+          setEmailError(false)
+        }
+      })
+      .catch((error) => {
+        console.error('Unable to load signed-in email', error)
+        if (active) setEmailError(true)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [status])
 
   if (window.location.pathname !== '/') {
     return (
@@ -47,17 +71,25 @@ function Screen() {
               <Logo className="h-4 w-4" />
             </span>
             <div>
-              <h1 className="text-lg font-semibold leading-tight text-[#1f2429]">Titans Media</h1>
+              <h1 className="dash-page-title font-semibold leading-tight text-dash-text">Titans Media</h1>
               <p className="text-xs text-[#667079]">Meta Ads &amp; Business Manager</p>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="dash-btn-secondary dash-btn-secondary-sm"
-          >
-            Log out
-          </button>
+          <div className="flex items-center gap-3">
+            {email && <span className="text-xs text-dash-muted">{email}</span>}
+            {emailError && (
+              <span role="status" className="text-xs text-dash-alert-text">
+                Email unavailable
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="dash-btn-secondary dash-btn-secondary-sm"
+            >
+              Log out
+            </button>
+          </div>
         </header>
         {logoutError && <ErrorState code="other" message={logoutError} />}
         <main>

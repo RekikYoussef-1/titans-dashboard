@@ -19,9 +19,9 @@ export default function DailyLineChart({ daily, metric, currency = 'EUR' }) {
   const hasData = rows.some((r) => r[metric] != null)
 
   return (
-    <section className="dash-card-sm p-5">
+    <div className="min-w-0">
       <header className="mb-3 flex items-center justify-between">
-        <h3 className="text-sm font-semibold text-[#1f2429]">Daily {label}</h3>
+        <h3 className="dash-section-title">Daily {label}</h3>
       </header>
 
       {rows.length === 0 ? (
@@ -29,33 +29,37 @@ export default function DailyLineChart({ daily, metric, currency = 'EUR' }) {
       ) : !hasData ? (
         <EmptyState text={`No ${label} values in this period.`} />
       ) : (
-        <div className="h-64 w-full">
+        <div className="dash-daily-chart h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={rows} margin={{ top: 8, right: 16, left: 4, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e6ebef" />
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--color-dash-grid)" />
               <XAxis
                 dataKey="date"
-                tick={{ fontSize: 10, fill: '#667079' }}
+                tick={{ fontSize: 10, fill: 'var(--color-dash-muted)' }}
                 tickLine={false}
-                axisLine={{ stroke: '#e3e6ea' }}
+                axisLine={{ stroke: 'var(--color-dash-border-strong)' }}
                 minTickGap={24}
                 tickFormatter={formatDateShort}
               />
               <YAxis
-                tick={{ fontSize: 10, fill: '#667079' }}
+                tick={{ fontSize: 10, fill: 'var(--color-dash-muted)' }}
                 tickLine={false}
-                axisLine={{ stroke: '#e3e6ea' }}
+                axisLine={{ stroke: 'var(--color-dash-border-strong)' }}
                 tickFormatter={(v) => formatAxis(v, metric, currency)}
                 width={56}
               />
               <Tooltip
                 formatter={(v) => [formatMetric(v, metric, currency), label]}
-                contentStyle={{ fontSize: 12, borderRadius: 8, border: '1px solid #e3e6ea' }}
+                contentStyle={{
+                  fontSize: 12,
+                  borderRadius: 8,
+                  border: '1px solid var(--color-dash-border-strong)',
+                }}
               />
               <Line
-                type="monotone"
+                type="linear"
                 dataKey={metric}
-                stroke="#1fa8db"
+                stroke="var(--color-dash-blue)"
                 strokeWidth={2}
                 dot={false}
                 activeDot={{ r: 4 }}
@@ -67,13 +71,13 @@ export default function DailyLineChart({ daily, metric, currency = 'EUR' }) {
           </ResponsiveContainer>
         </div>
       )}
-    </section>
+    </div>
   )
 }
 
 function EmptyState({ text }) {
   return (
-    <div className="grid h-64 w-full place-items-center rounded-xl border border-dashed border-[#e3e6ea] text-xs text-[#667079]">
+    <div className="grid h-64 w-full place-items-center rounded-xl border border-dashed border-dash-border-strong text-xs text-dash-muted">
       {text}
     </div>
   )

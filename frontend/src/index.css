@@ -1,2 +1,37 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
+
+@theme {
+  --color-dash-page: #f7f9fa;
+  --color-dash-grid: #e6ebef;
+  --color-dash-surface: #ffffff;
+  --color-dash-text: #1f2429;
+  --color-dash-muted: #667079;
+  --color-dash-secondary: #3d464e;
+  --color-dash-border: #edf1f4;
+  --color-dash-border-strong: #e3e6ea;
+  --color-dash-accent: #0e6e8c;
+  --color-dash-blue: #1fa8db;
+  --color-dash-warning: #d6a64f;
+  --color-dash-neutral: #929ba3;
+  --color-dash-active: #17191c;
+  --color-dash-row-hover: #fafcfd;
+  --color-dash-alert-border: #f1d4d4;
+  --color-dash-alert-bg: #fdf6f6;
+  --color-dash-alert-text: #7a2b2b;
+}
+
+:root {
+  --dash-radius-card: 16px;
+  --dash-radius-control: 10px;
+  --dash-radius-pill: 9999px;
+  --dash-shadow-card: 0 4px 12px rgba(15, 30, 45, .06);
+  --dash-space-1: 4px;
+  --dash-space-2: 8px;
+  --dash-space-3: 12px;
+  --dash-space-4: 16px;
+  --dash-space-5: 24px;
+  --dash-space-6: 32px;
+  --dash-space-7: 40px;
+  --dash-space-8: 48px;
+}

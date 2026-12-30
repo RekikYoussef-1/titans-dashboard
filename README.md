@@ -6,10 +6,12 @@ A read-only dashboard for monitoring Business Managers, ad accounts, and campaig
 ## Features
 
 - Demo login with protected API endpoints
-- Business, ad account, campaign, and date-range filters (the From and To dates can be up to 92 days apart)
-- KPIs for spend, impressions, clicks, CTR, CPC, conversions, and CPA
-- Daily trend chart, campaign comparison chart, and campaign table
-- A read-only **Needs attention** panel with campaign and ad-account checks
+- Business, ad account, campaign, and keyboard-accessible date-range picker (dates can be up to 92 days apart)
+- KPIs for spend, impressions, clicks, CTR, CPC, CPM, conversions, and CPA, with same-length previous-period comparisons
+- CPA uses spend and conversions from `OUTCOME_SALES` and `OUTCOME_LEADS` campaigns only
+- Daily trend chart, Top 8 campaign spend chart, and campaign table
+- A read-only **Needs attention** panel with no-conversion, delivery-issue, campaign-performance, and ad-account checks
+- Responsive dashboard layout with a right rail on wide screens
 - Refresh, last-updated time, and handling for errors, missing data, and permissions
 
 ## Requirements
@@ -110,6 +112,7 @@ Campaign checks run for the selected campaign filter and compare with the immedi
 | Check | Rule |
 | --- | --- |
 | No conversions | `OUTCOME_SALES` or `OUTCOME_LEADS` campaign with spend of at least 50 and 0 or null conversions in the selected period |
+| Delivery issue | Campaign whose `effective_status` is `WITH_ISSUES` |
 | Cost jump | CPA increased by at least 30%, with at least 5 conversions in each period |
 | Possible fatigue | CTR decreased by at least 20% and average daily frequency increased by at least 10%, with at least 1,000 impressions in each period |
 | Account status | Warn when the selected ad account's `account_status` is not `1` |
@@ -160,5 +163,7 @@ Potential insights fields include spend, impressions, clicks, frequency, and act
 - Insights are requested per campaign; a production integration should evaluate efficient account-level requests
 - No caching, pagination, or request cancellation
 - One currency per ad account; no cross-account totals
+- No full screen-reader or contrast audit has been completed
+- The production build reports a large-bundle warning
 - Public deployment needs HTTPS, secure cookies, a configurable frontend API URL, and coordinated frontend/backend origins
 - Potential follow-ups: ROAS, audience breakdowns, and ad set/ad drill-down
