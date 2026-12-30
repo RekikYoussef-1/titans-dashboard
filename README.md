@@ -33,26 +33,33 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Create a development `.env` file and choose a demo password. This writes a bcrypt hash, not the plaintext password:
+Create a development `.env` file and choose a demo password. This writes a bcrypt hash, not the plaintext password. If `.env` already exists, the script asks before overwriting it:
 
 ```bash
-python - <<'PY'
-import bcrypt
-import getpass
-import secrets
-
-password = getpass.getpass("Choose a demo password: ").encode()
-with open(".env", "w", encoding="utf-8") as env:
-    env.write("APP_ENV=development\n")
-    env.write(f"JWT_SECRET={secrets.token_hex(32)}\n")
-    env.write("DEMO_EMAIL=admin@example.com\n")
-    env.write(f"DEMO_PASSWORD_HASH='{bcrypt.hashpw(password, bcrypt.gensalt()).decode()}'\n")
-PY
-
+python setup_env.py
 uvicorn app.main:app --reload
 ```
 
 Keep this terminal running. The API and interactive API docs are available at `http://localhost:8000` and `http://localhost:8000/docs`.
+
+### Windows (PowerShell)
+
+Not tested on Windows. From `backend`, use these commands in place of the backend commands above; the frontend commands are unchanged:
+
+```powershell
+py -3.12 -m venv venv
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+.\venv\Scripts\python.exe setup_env.py
+.\venv\Scripts\python.exe -m uvicorn app.main:app --reload
+```
+
+For the mock error scenario, set the variable before starting the backend and remove it afterward:
+
+```powershell
+$env:MOCK_ERROR="insufficient_permissions"
+.\venv\Scripts\python.exe -m uvicorn app.main:app --reload
+Remove-Item Env:MOCK_ERROR
+```
 
 ### Frontend
 
